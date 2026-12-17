@@ -33,11 +33,11 @@ Night Bloom is a zero-dependency HTML, CSS, and vanilla JavaScript project built
 
 ### Greeting Portal (`index.html`)
 
-![Night Bloom Landing Page](img/preview-landing.png)
+![Night Bloom Landing Page](img/preview-landing.jpg)
 
 ### Botanical Animation Stage (`flower.html`)
 
-![Night Bloom Botanical Animation](img/preview-bloom.png)
+![Night Bloom Botanical Animation](img/preview-bloom.jpg)
 
 ## Features
 
@@ -74,7 +74,7 @@ Customize the greeting by passing query parameters in the URL (`main.js` accepts
 | Markup | HTML5 (`index.html`, `flower.html`) |
 | Styling | CSS3 (`css/style.css`, `css/main.css`), SCSS source (`scss/main.scss`), Google Fonts (`Cinzel`, `Playfair Display`, `Inter`) |
 | Logic | Vanilla JavaScript (`main.js`) for `URLSearchParams` parsing and share link generation |
-| Build & Backend | None required at runtime (compiled CSS and source map included) |
+| Build & Backend | None required at runtime (compiled CSS included) |
 
 ## Quickstart
 
@@ -100,12 +100,11 @@ Open `http://localhost:8080` or `http://localhost:8080/?name=Aurora` in your bro
 night-bloom/
 ├── css/
 │   ├── main.css              # Compiled 3D flower animation and stage HUD styles
-│   ├── main.css.map          # CSS source map
 │   └── style.css             # Greeting portal layout and glassmorphism styles
 ├── img/
 │   ├── flowers.png           # Favicon and botanical emblem
-│   ├── preview-landing.png   # Greeting portal preview image
-│   └── preview-bloom.png     # Flower stage preview image
+│   ├── preview-landing.jpg   # Greeting portal preview image
+│   └── preview-bloom.jpg     # Flower stage preview image
 ├── scss/
 │   └── main.scss             # SCSS source styles and variables
 ├── index.html                # Greeting portal and URL personalizer
