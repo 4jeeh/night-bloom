@@ -1,143 +1,120 @@
 <div align="center">
 
-# 🌌 Night Bloom
+<img src="img/flowers.png" width="64" alt="Night Bloom emblem" />
 
-**An Interactive Bioluminescent Botanical Experience in Midnight Obsidian & Cyan Starlight**
+<h1>Night Bloom</h1>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-38BDF8.svg?style=for-the-badge&labelColor=0B0F19)](./LICENSE)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/HTML5)
-[![CSS3](https://img.shields.io/badge/CSS3_3D_Animation-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=0B0F19)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Ready-2DD4BF?style=for-the-badge&logo=github&logoColor=white)](https://pages.github.com/)
+<p>
+  Static web experience pairing a midnight glassmorphic greeting portal with a pure-CSS 3D blooming flower animation and URL personalization.
+</p>
 
-<p align="center">
-  <em>"Beneath the quiet canopy of midnight obsidian, a bioluminescent bloom awakens—crafted of starlight, serenity, and timeless grace."</em>
+<p>
+  <a href="index.html"><img src="https://img.shields.io/badge/HTML5-2_Pages-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5 2 Pages" /></a>
+  <a href="scss/main.scss"><img src="https://img.shields.io/badge/CSS3_%26_SCSS-3D_Animation-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3 and SCSS" /></a>
+  <a href="main.js"><img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=0B0F19" alt="Vanilla JavaScript" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38BDF8?style=flat-square" alt="License MIT" /></a>
+</p>
+
+<p>
+  <a href="#preview">Preview</a> &middot;
+  <a href="#features">Features</a> &middot;
+  <a href="#url-parameters">URL Parameters</a> &middot;
+  <a href="#tech-stack">Tech Stack</a> &middot;
+  <a href="#quickstart">Quickstart</a> &middot;
+  <a href="#project-structure">Project Structure</a> &middot;
+  <a href="#license">License</a>
 </p>
 
 </div>
 
----
+Night Bloom is a zero-dependency HTML, CSS, and vanilla JavaScript project built around a dark obsidian (`#0B0F19`) and cyan (`#38BDF8`) color palette. It consists of an entry greeting portal (`index.html`) and a full-viewport 3D botanical animation stage (`flower.html`) that read recipient details directly from the URL query string.
 
-## ✨ Overview
+## Preview
 
-**Night Bloom** is a lightweight, zero-dependency interactive web experience that pairs a **Midnight Obsidian (`#0B0F19`)** and **Bioluminescent Cyan (`#38BDF8`)** glassmorphic portal with a pure-CSS 3D botanical bloom animation.
+### Greeting Portal (`index.html`)
 
-Designed to be universally shareable, anyone can personalize the dedication on the fly via URL query parameters or the built-in **Personalize & Share** bar—requiring zero backend, build steps, or external frameworks.
+![Night Bloom Landing Page](img/preview-landing.png)
 
----
+### Botanical Animation Stage (`flower.html`)
 
-## 🖼️ Visual Preview
+![Night Bloom Botanical Animation](img/preview-bloom.png)
 
-### 1. Sanctuary Portal (`index.html`)
-![Night Bloom Landing Page](./img/preview-landing.png)
+## Features
 
-### 2. Bioluminescent Bloom (`flower.html`)
-![Night Bloom Botanical Animation](./img/preview-bloom.png)
+- Two-stage static flow separating the greeting portal (`index.html`) from the animated bloom stage (`flower.html`) while forwarding query parameters between pages.
+- Pure-CSS 3D botanical scene composed of layered petals, stems, swaying grass blades, and rising light particles driven by CSS keyframes without canvas libraries or WebGL.
+- Word-safe responsive headings wrapping character-level glow spans inside `<span class="word">` containers so words do not split across lines on small viewports.
+- Built-in **Personalize & Share** drawer for previewing a recipient name and copying a shareable URL in one click.
+- Typography combining `Cinzel` and `Playfair Display` for display titles with `Inter` for body text and controls.
 
----
+## URL Parameters
 
-## 🎨 Key Features
+Customize the greeting by passing query parameters in the URL (`main.js` accepts both short and alias keys):
 
-- **Luxury Editorial Typography:** Pairs **Cinzel** & **Playfair Display** for serene display titles with **Inter** for crisp, modern supporting prose.
-- **Midnight Obsidian & Bioluminescent Cyan Aesthetics:** Harmonized color system (`#0B0F19` obsidian backdrop with `#38BDF8` bioluminescent cyan accents and frosted glassmorphism).
-- **Word-Safe Responsive Typography:** Staggered character-level bioluminescent glow animation grouped inside word-safe containers (`<span class="word">`) so headings never break mid-word on mobile or tablet viewports.
-- **Dynamic URL Personalization:** Customize the recipient's name and poetic subtitle dynamically via URL parameters (`?name=...&msg=...`) with an automatic universal fallback: **"A Special Flower For You"**.
-- **Built-in Share Link Generator:** Includes an interactive **Personalize & Share** drawer to preview a custom recipient name and copy the shareable URL in one click.
-- **Pure CSS 3D Botanical Engine:** Multi-layered petals, stems, swaying grass blades, and rising bioluminescent light motes orchestrated entirely with CSS keyframes and 3D transforms.
+| Parameter | Alias | Purpose | Default Fallback | Example |
+| :--- | :--- | :--- | :--- | :--- |
+| `?name=` | `?to=` | Recipient name rendered in the portal heading and flower HUD | `A Special Flower For You` | `?name=Aurora` |
+| `?msg=` | `?message=` | Optional custom note displayed beneath the main greeting | Default nocturnal verse | `?name=Aurora&msg=May+your+night+shine` |
 
----
+### Example URLs
 
-## 🔗 URL Customization Guide
-
-You can personalize **Night Bloom** for anyone simply by appending query parameters to the URL:
-
-| Parameter | Description | Fallback (Default) | Example |
-| :--- | :--- | :--- | :--- |
-| `?name=` | Recipient's name displayed in the glowing title and flower HUD | `A Special Flower For You` | `?name=Aurora` → **A Special Flower For Aurora** |
-| `?msg=` | Optional custom poetic message below the main greeting | *Default nocturnal verse* | `?name=Aurora&msg=May+your+night+always+shine` |
-
-### Example Shareable Links
-
-- **Universal Default (No Parameters):**
+- Universal default:
   ```text
-  https://<your-username>.github.io/night-bloom/
+  http://localhost:8080/
   ```
-  *Displays: "A Special Flower For You"*
-
-- **Personalized Recipient Name:**
+- Personalized recipient and message:
   ```text
-  https://<your-username>.github.io/night-bloom/?name=Aurora
-  ```
-  *Displays: "A Special Flower For Aurora"*
-
-- **Personalized Name + Custom Message:**
-  ```text
-  https://<your-username>.github.io/night-bloom/?name=Aurora%20Celeste&msg=Wishing%20you%20starlight%20and%20serenity%20tonight.
+  http://localhost:8080/?name=Aurora&msg=Wishing+you+starlight+tonight.
   ```
 
----
+## Tech Stack
 
-## 📂 Project Structure
+| Layer | Technology |
+| :--- | :--- |
+| Markup | HTML5 (`index.html`, `flower.html`) |
+| Styling | CSS3 (`css/style.css`, `css/main.css`), SCSS source (`scss/main.scss`), Google Fonts (`Cinzel`, `Playfair Display`, `Inter`) |
+| Logic | Vanilla JavaScript (`main.js`) for `URLSearchParams` parsing and share link generation |
+| Build & Backend | None required at runtime (compiled CSS and source map included) |
+
+## Quickstart
+
+Clone the repository and serve the files with a local HTTP server:
+
+```bash
+git clone https://github.com/4jeeh/night-bloom.git
+cd night-bloom
+python -m http.server 8080
+```
+
+Open `http://localhost:8080` or `http://localhost:8080/?name=Aurora` in your browser.
+
+### Deploying to GitHub Pages
+
+1. Push the repository to GitHub (`https://github.com/4jeeh/night-bloom`).
+2. Open **Settings > Pages** and select **Deploy from a branch** (`main`, `/ (root)`).
+3. Access the published page at `https://4jeeh.github.io/night-bloom/`.
+
+## Project Structure
 
 ```text
 night-bloom/
 ├── css/
-│   ├── main.css              # 3D bioluminescent flower animation & HUD styles
+│   ├── main.css              # Compiled 3D flower animation and stage HUD styles
 │   ├── main.css.map          # CSS source map
-│   └── style.css             # Landing portal glassmorphism, typography & responsive layout
+│   └── style.css             # Greeting portal layout and glassmorphism styles
 ├── img/
-│   ├── flowers.png           # Favicon & botanical emblem
-│   ├── preview-landing.png   # Sanctuary landing page preview
-│   └── preview-bloom.png     # Blooming flower stage preview
+│   ├── flowers.png           # Favicon and botanical emblem
+│   ├── preview-landing.png   # Greeting portal preview image
+│   └── preview-bloom.png     # Flower stage preview image
 ├── scss/
-│   └── main.scss             # SCSS source variables & typography rules
-├── .gitignore                # Standard Git ignore rules
-├── flower.html               # Interactive 3D bioluminescent flower stage
-├── index.html                # Glassmorphic greeting portal & link personalizer
+│   └── main.scss             # SCSS source styles and variables
+├── index.html                # Greeting portal and URL personalizer
+├── flower.html               # 3D flower animation stage
+├── main.js                   # URL parameter parser and share controller
 ├── LICENSE                   # MIT License
-├── main.js                   # Vanilla JS URL parameter parser & animation controller
-└── README.md                 # Project documentation
+└── README.md
 ```
 
----
+## License
 
-## 🚀 Quick Start (Local Development)
-
-Because **Night Bloom** is built with pure HTML, CSS, and Vanilla JavaScript, no package installation or build step is required.
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/4jeeh/night-bloom.git
-   cd night-bloom
-   ```
-
-2. **Start a local HTTP server:**
-   ```bash
-   # Using Python 3
-   python -m http.server 8080
-   ```
-   *(Alternatively, use VS Code Live Server or `npx serve .`)*
-
-3. **Open in your browser:**
-   - Default view: `http://localhost:8080`
-   - Personalized view: `http://localhost:8080/?name=Aurora`
-
----
-
-## 🌐 Deploying to GitHub Pages
-
-1. Push your repository to GitHub (`https://github.com/<your-username>/night-bloom`).
-2. Navigate to your repository **Settings** → **Pages** in the left sidebar.
-3. Under **Build and deployment**:
-   - **Source:** Select **Deploy from a branch**.
-   - **Branch:** Select `main` and folder `/ (root)`, then click **Save**.
-4. Wait ~60 seconds for the deployment action to complete. Your live site will be available at:
-   ```text
-   https://<your-username>.github.io/night-bloom/
-   ```
-
----
-
-## 📄 License
-
-Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for full details.
+Released under the [MIT License](LICENSE).
