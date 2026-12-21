@@ -53,8 +53,8 @@ Customize the greeting by passing query parameters in the URL (`main.js` accepts
 
 | Parameter | Alias | Purpose | Default Fallback | Example |
 | :--- | :--- | :--- | :--- | :--- |
-| `?name=` | `?to=` | Recipient name rendered in the portal heading and flower HUD | `A Special Flower For You` | `?name=Aurora` |
-| `?msg=` | `?message=` | Optional custom note displayed beneath the main greeting | Default nocturnal verse | `?name=Aurora&msg=May+your+night+shine` |
+| `?name=` | `?to=` | Recipient name rendered in the portal heading and flower HUD | `A Special Flower For You` | `?name=Recipient` |
+| `?msg=` | `?message=` | Optional custom note displayed beneath the main greeting | Default nocturnal verse | `?name=Recipient&msg=May+your+night+shine` |
 
 ### Example URLs
 
@@ -64,7 +64,7 @@ Customize the greeting by passing query parameters in the URL (`main.js` accepts
   ```
 - Personalized recipient and message:
   ```text
-  http://localhost:8080/?name=Aurora&msg=Wishing+you+starlight+tonight.
+  http://localhost:8080/?name=Recipient&msg=Wishing+you+starlight+tonight.
   ```
 
 ## Tech Stack
@@ -86,7 +86,7 @@ cd night-bloom
 python -m http.server 8080
 ```
 
-Open `http://localhost:8080` or `http://localhost:8080/?name=Aurora` in your browser.
+Open `http://localhost:8080` or `http://localhost:8080/?name=Recipient` in your browser.
 
 ### Deploying to GitHub Pages
 
